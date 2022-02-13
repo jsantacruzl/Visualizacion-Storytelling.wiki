@@ -45,5 +45,31 @@
 |   | OtrosIngresos (COP)| Derivada: Se Convierten los otrosingresos (usando la el campo MonedaOtrosIngresos) a COP. La tasa esta definida en el cálculo y se debe actualizar manualmente si se debe reflejar la tasa más reciente.   |
 |   | TotalIngresos (COP) | Derivada: La suma de las dos Derivadas previamente explicadas  |
 
+# Procedimiento para la elaboración del Dashboard
 
-[Tablero en PBI Final](https://app.powerbi.com/view?r=eyJrIjoiOGViNmUyZTgtNWE3YS00NWU0LTkwMzYtNjA0M2JlMDczOTlkIiwidCI6ImZhYmQwNDdjLWZmNDgtNDkyYS04YmJiLThmOThiOWZiOWNjYSIsImMiOjR9)
+1. Limpieza de campos. Se ha identificado que las variables Country y City presentan múltiples inconsistencias relacionadas a valores de Países y Ciudades inexistentes o mal escritos. Para ello, vamos a tomar como ejemplo el proceso seguido para limpiar la columna Country:
+ - Se Eliminan espacios al inicio y al final de cada uno de los valores del archivo.
+ - Para cada valor mal escrito, se realiza un mapeo que reemplaza los valores erróneos por los correctos, Ejemplo: _test$Country[grepl("NZ", test$Country)]<-"New Zealand"_ Con el anterior comando, se esta reemplazando los valores que el script encuentre como "NZ" por el valor de "New Zealand"
+ - Este es un proceso iterativo que llevó al rededor de 2 horas, en el cual se fue limpiando cada uno de los errores que se encontraron en la fuente de datos original (estamos limpiando únicamente la columna Country).
+ - Finalmente, guardamos la nueva base depurada en un archivo de excel diferente, que será usado como la base de datos para el tablero en PowerBI.
+ - Se adjunta el script de R usado para dicha limpieza:
+ - Se deja pendiente el limpiado de la columna State y City, ya que es un proceso que toma muchísimo tiempo y no se cuentan con los recursos necesarios para realizarlo al 100%.
+
+2. Creación de Campos Derivados: Esto se realiza en PBI y se utiliza DAX para la creación de dichas columnas. Se adjunta el codigo realizado en una de ellas a manera de ejemplo (el resto del detalle se puede validar directamente usando PBIDesktop al descargar el proyecto de esta wiki)
+
+  _SalariosAnuales (COP) = SWITCH(TRUE(),_
+  _[MonedaSalario] = "USD" , [SalarioAnual] * 3956.54,_
+  _[MonedaSalario] = "CAD" , [SalarioAnual] * 3101.64,_
+  _[MonedaSalario] = "GBP" , [SalarioAnual] * 5356.28,_
+  _[MonedaSalario] = "EUR" , [SalarioAnual] * 4529.90,_
+  _[MonedaSalario] = "AUD/NZD" , [SalarioAnual] * 2797.49,_
+  _[MonedaSalario] = "CHF" , [SalarioAnual] * 4275.53,_
+  _[MonedaSalario] = "SEK" , [SalarioAnual] * 432.22,_
+  _[MonedaSalario] = "JPY" , [SalarioAnual] * 34.34,_
+  _[MonedaSalario] = "ZAR" , [SalarioAnual] * 255.11,_
+  _[MonedaSalario] = "HKD" , [SalarioAnual] * 507.06, _
+  _[MonedaSalario] = "Other", [SalarioAnual] * 3956.54,_
+  _[SalarioAnual])_
+
+3. Creación del tablero de Power BI: Se crean todas las medidas necesarias usando DAX y finalmente se realiza el montaje de la historia planteada. En el primer tab, se presenta a grandes rasgos algunos indicadores globales, como la cantidad de filas (respuestas) que contiene la base. La información se relaciona a cada País (USA es el país con mas información). También se realiza el análisis de promedio de ingresos por industria. En el segundo tab, se presentan otros gráficos adicionales que le permiten entender rápidamente al equipo de trabajo la naturaleza de los datos que se están trabajando.
+Dado que no es posible insertar un iframe en la Wiki de Git, se deja el enlace público del tablero para su visualización: [Tablero en PBI Final](https://app.powerbi.com/view?r=eyJrIjoiOGViNmUyZTgtNWE3YS00NWU0LTkwMzYtNjA0M2JlMDczOTlkIiwidCI6ImZhYmQwNDdjLWZmNDgtNDkyYS04YmJiLThmOThiOWZiOWNjYSIsImMiOjR9)
