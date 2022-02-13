@@ -79,3 +79,16 @@ _La siguiente entrada tiene como objetivo resumir el proceso seguido para la ela
 
 3. Creación del tablero de Power BI: Se crean todas las medidas necesarias usando DAX y finalmente se realiza el montaje de la historia planteada. En el primer tab, se presenta a grandes rasgos algunos indicadores globales, como la cantidad de filas (respuestas) que contiene la base. La información se relaciona a cada País (USA es el país con mas información). También se realiza el análisis de promedio de ingresos por industria. En el segundo tab, se presentan otros gráficos adicionales que le permiten entender rápidamente al equipo de trabajo la naturaleza de los datos que se están trabajando.
 Dado que no es posible insertar un iframe en la Wiki de Git, se deja el enlace público del tablero para su visualización: [Tablero en PBI Final](https://app.powerbi.com/view?r=eyJrIjoiOGViNmUyZTgtNWE3YS00NWU0LTkwMzYtNjA0M2JlMDczOTlkIiwidCI6ImZhYmQwNDdjLWZmNDgtNDkyYS04YmJiLThmOThiOWZiOWNjYSIsImMiOjR9)
+
+# Actualización de datos en el Dashboard
+
+1. Ejecutar el Script de R de limpiado usando el nuevo archivo de entrada. Esto va a general un nuevo archivo llamado base_limpia. Es posible que en el nuevo archivo se cuenten con escenarios de datos erróneos no contemplados en el script de R. Por favor validar y modificar el script de R de ser necesario.
+2. Modificar el archivo de PBI para que use el nuevo archivo xslx generado por R.
+3. Si se van a modificar las tasas de cambio de las diferentes monedas a COP, usando DAX se debe modificar el código de las columnas derivadas SalariosAnuales (COP) y OtrosIngresos (COP) manualmente.
+4. Modificar la última fecha y hora de actualización de datos de los tabs del archivo de Power BI (esquina superior derecha).
+
+# Próximos pasos (Trabajo pendiente)
+
+1. Limpiar adecuadamente las columnas City y State. Actualmente ambas son georeferenciadas por Power BI, lo cual permite su uso, pero si se quiere mayor certeza en la información, se debe realizar un proceso de limpiado similar al realizado en Country.
+2. Revisar/validar datos de Salarios. Hay Managers con salarios anuales muy bajos (menos de 1000 USD o equivalente al año). Esto debe ser validado por alguien con conocimiento en el negocio/sector.
+3. Proponer nuevas métricas y charts para el tablero de Power BI.
