@@ -52,7 +52,7 @@
  - Para cada valor mal escrito, se realiza un mapeo que reemplaza los valores erróneos por los correctos, Ejemplo: _test$Country[grepl("NZ", test$Country)]<-"New Zealand"_ Con el anterior comando, se esta reemplazando los valores que el script encuentre como "NZ" por el valor de "New Zealand"
  - Este es un proceso iterativo que llevó al rededor de 2 horas, en el cual se fue limpiando cada uno de los errores que se encontraron en la fuente de datos original (estamos limpiando únicamente la columna Country).
  - Finalmente, guardamos la nueva base depurada en un archivo de excel diferente, que será usado como la base de datos para el tablero en PowerBI.
- - Se adjunta el script de R usado para dicha limpieza:
+ - Se adjunta el [script de R](https://github.com/jsantacruzl/Visualizacion-Storytelling/blob/main/SCRIPT_DATA_FIX_R.R) usado para dicha limpieza. 
  - Se deja pendiente el limpiado de la columna State y City, ya que es un proceso que toma muchísimo tiempo y no se cuentan con los recursos necesarios para realizarlo al 100%.
 
 2. Creación de Campos Derivados: Esto se realiza en PBI y se utiliza DAX para la creación de dichas columnas. Se adjunta el codigo realizado en una de ellas a manera de ejemplo (el resto del detalle se puede validar directamente usando PBIDesktop al descargar el proyecto de esta wiki)
