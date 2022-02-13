@@ -1,3 +1,7 @@
+_La siguiente entrada tiene como objetivo resumir el proceso seguido para la elaboración de la tarea 2 del curso de Visualización y Storytelling de la Maestría en Inteligencia Analítica de Datos (MIAD) de la Universidad de los Andes._
+
+**Trabajo Elaborado por: Johan Steven Santacruz**
+
 # Variables en base de datos original
 
 | Variable  |Tipo   |  Descripción |
@@ -55,7 +59,7 @@
  - Se adjunta el [script de R](https://github.com/jsantacruzl/Visualizacion-Storytelling/blob/main/SCRIPT_DATA_FIX_R.R) usado para dicha limpieza. 
  - Se deja pendiente el limpiado de la columna State y City, ya que es un proceso que toma muchísimo tiempo y no se cuentan con los recursos necesarios para realizarlo al 100%.
 
-2. Creación de Campos Derivados: Esto se realiza en PBI y se utiliza DAX para la creación de dichas columnas. Se adjunta el codigo realizado en una de ellas a manera de ejemplo (el resto del detalle se puede validar directamente usando PBIDesktop al descargar el proyecto de esta wiki)
+2. Creación de Campos Derivados: Esto se realiza en PBI y se utiliza DAX para la creación de dichas columnas. Se adjunta el codigo realizado en una de ellas a manera de ejemplo (el resto del detalle se puede validar directamente usando PBIDesktop al [descargar el proyecto](https://github.com/jsantacruzl/Visualizacion-Storytelling/blob/main/An%C3%A1lisis%20Salarios%20Managers%20Global.pbix) de esta wiki)
 
   _SalariosAnuales (COP) = SWITCH(TRUE(),_
   _[MonedaSalario] = "USD" , [SalarioAnual] * 3956.54,_
