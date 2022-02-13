@@ -2,6 +2,8 @@ _La siguiente entrada tiene como objetivo resumir el proceso seguido para la ela
 
 **Trabajo Elaborado por: Johan Steven Santacruz**
 
+[Archivo original de datos](https://github.com/jsantacruzl/Visualizacion-Storytelling/blob/main/Ask%20A%20Manager%20Salary%20Survey%202021%20(Responses).xlsx)
+
 # Variables en base de datos original
 
 | Variable  |Tipo   |  Descripción |
